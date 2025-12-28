@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Mirror Web</title>
+    <meta name="description" content="A web experience where no two visits are exactly alike. Reality shifts subtly for each observer.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="loading-overlay" class="loading-overlay">
+        <div class="loading-spinner"></div>
+        <p class="loading-text">Calibrating your reality...</p>
+    </div>
+
+    <div id="app" class="app hidden">
+        <!-- Header -->
+        <header id="header" class="header">
+            <nav class="nav">
+                <div class="logo">
+                    <span class="logo-symbol">◊</span>
+                    <span class="logo-text">The Mirror Web</span>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#experience">Experience</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <!-- Hero Section -->
+        <section id="hero" class="hero">
+            <div class="hero-content">
+                <h1 id="greeting" class="hero-title">Welcome, Traveler</h1>
+                <p id="tagline" class="hero-tagline">Your reality, subtly shifted</p>
+                <div class="hero-cta">
+                    <button id="explore-btn" class="btn btn-primary">Explore Your Mirror</button>
+                    <button id="refresh-btn" class="btn btn-secondary">Shift Reality</button>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="mirror-frame">
+                    <div id="mirror-surface" class="mirror-surface">
+                        <div class="reflection"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="section about">
+            <div class="container">
+                <h2 class="section-title">What is The Mirror Web?</h2>
+                <div class="about-content">
+                    <p class="about-text">
+                        Every time you visit, the experience shifts. Colors adjust to your time of day.
+                        Layouts respond to your screen. Content reveals itself based on parameters 
+                        unique to your session.
+                    </p>
+                    <p class="about-text">
+                        No two visits are exactly alike. This is your personal slice of the web,
+                        a parallel reality crafted just for you.
+                    </p>
+                    <div id="session-info" class="session-info">
+                        <span class="session-label">Your Mirror ID:</span>
+                        <code id="session-id" class="session-id">Loading...</code>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section id="features" class="section features">
+            <div class="container">
+                <h2 class="section-title">The Subtle Shifts</h2>
+                <div id="features-grid" class="features-grid">
+                    <div class="feature-card" data-feature="mirror">
+                        <div class="feature-icon">🪞</div>
+                        <h3 class="feature-title">Mirror</h3>
+                        <p class="feature-description">
+                            Your screen reflects a unique configuration, generated from your digital fingerprint.
+                        </p>
+                    </div>
+                    <div class="feature-card" data-feature="shift">
+                        <div class="feature-icon">✨</div>
+                        <h3 class="feature-title">Shift</h3>
+                        <p class="feature-description">
+                            Colors, timing, and layouts shift based on when and where you're viewing.
+                        </p>
+                    </div>
+                    <div class="feature-card" data-feature="reflect">
+                        <div class="feature-icon">🔮</div>
+                        <h3 class="feature-title">Reflect</h3>
+                        <p class="feature-description">
+                            Content variations appear and disappear, creating a personal narrative.
+                        </p>
+                    </div>
+                    <div class="feature-card" data-feature="transform">
+                        <div class="feature-icon">🌀</div>
+                        <h3 class="feature-title">Transform</h3>
+                        <p class="feature-description">
+                            Hidden easter eggs await those who explore at the right moment.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Experience Section -->
+        <section id="experience" class="section experience">
+            <div class="container">
+                <h2 class="section-title">Your Experience</h2>
+                <div id="experience-details" class="experience-details">
+                    <div class="experience-item">
+                        <span class="experience-label">Theme:</span>
+                        <span id="theme-value" class="experience-value">Neutral</span>
+                    </div>
+                    <div class="experience-item">
+                        <span class="experience-label">Time Signature:</span>
+                        <span id="time-value" class="experience-value">Day</span>
+                    </div>
+                    <div class="experience-item">
+                        <span class="experience-label">Viewport Class:</span>
+                        <span id="viewport-value" class="experience-value">Desktop</span>
+                    </div>
+                    <div class="experience-item">
+                        <span class="experience-label">Content Variant:</span>
+                        <span id="variant-value" class="experience-value">A</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Secondary Content (conditionally shown) -->
+        <section id="secondary-content" class="section secondary-content hidden">
+            <div class="container">
+                <h2 class="section-title">Deeper Reflections</h2>
+                <div class="secondary-grid">
+                    <div class="secondary-card">
+                        <h3>The Observer Effect</h3>
+                        <p>By viewing this page, you've changed it. Your presence matters.</p>
+                    </div>
+                    <div class="secondary-card">
+                        <h3>Parallel Realities</h3>
+                        <p>Someone else, somewhere else, sees something different right now.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Hidden Messages Container -->
+        <div id="hidden-messages" class="hidden-messages"></div>
+
+        <!-- Easter Egg Container -->
+        <div id="easter-egg-container" class="easter-egg-container"></div>
+
+        <!-- Footer -->
+        <footer id="footer" class="footer">
+            <div class="container">
+                <div class="footer-content">
+                    <p class="footer-text">
+                        <span class="logo-symbol">◊</span> The Mirror Web
+                    </p>
+                    <p class="footer-tagline">Every reflection is unique</p>
+                    <p class="footer-meta">
+                        Session: <code id="footer-session-id">---</code>
+                    </p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>
