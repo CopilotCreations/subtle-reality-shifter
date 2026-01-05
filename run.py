@@ -25,7 +25,17 @@ from dotenv import load_dotenv
 
 
 def parse_args():
-    """Parse command line arguments."""
+    """Parse command line arguments.
+
+    Parses CLI arguments for host, port, and debug mode configuration.
+    These arguments can override environment variable defaults.
+
+    Returns:
+        argparse.Namespace: Parsed arguments containing:
+            - host (str | None): Host address to bind the server to.
+            - port (int | None): Port number to bind the server to.
+            - debug (bool | None): Whether to enable debug mode.
+    """
     parser = argparse.ArgumentParser(
         description='Run The Mirror Web server',
         formatter_class=argparse.RawDescriptionHelpFormatter,
@@ -62,7 +72,16 @@ Examples:
 
 
 def main():
-    """Main entry point for the application."""
+    """Main entry point for the application.
+
+    Loads environment variables, parses command line arguments,
+    creates the Flask application, and starts the development server.
+    CLI arguments take precedence over environment variables for
+    host, port, and debug configuration.
+
+    Raises:
+        ValueError: If PORT environment variable is not a valid integer.
+    """
     # Load environment variables from .env file
     load_dotenv()
     

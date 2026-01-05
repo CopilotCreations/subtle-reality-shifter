@@ -18,7 +18,15 @@ from flask_cors import CORS
 
 
 def create_app(config: Optional[dict] = None) -> Flask:
-    """Create and configure the Flask application."""
+    """Create and configure the Flask application.
+
+    Args:
+        config: Optional dictionary of configuration overrides to apply
+            to the Flask app configuration.
+
+    Returns:
+        A configured Flask application instance with all routes registered.
+    """
     app = Flask(__name__, static_folder='../frontend', static_url_path='')
     
     # Default configuration
@@ -128,8 +136,19 @@ def generate_session_id(
     screen_height: int,
     user_agent: str
 ) -> str:
-    """
-    Generate a unique session ID based on user parameters and timestamp.
+    """Generate a unique session ID based on user parameters and timestamp.
+
+    Creates a SHA-256 hash from user parameters combined with current time
+    and a random value to ensure uniqueness.
+
+    Args:
+        timezone: The user's timezone string (e.g., 'America/New_York').
+        screen_width: The user's screen width in pixels.
+        screen_height: The user's screen height in pixels.
+        user_agent: The user's browser user agent string.
+
+    Returns:
+        A 16-character hexadecimal session ID.
     """
     unique_string = f"{timezone}:{screen_width}x{screen_height}:{user_agent}:{time.time()}:{random.random()}"
     return hashlib.sha256(unique_string.encode()).hexdigest()[:16]
@@ -143,15 +162,28 @@ def generate_mirror_config(
     user_agent: str,
     enable_easter_eggs: bool = True
 ) -> dict[str, Any]:
-    """
-    Generate a complete mirror configuration based on user parameters.
-    
+    """Generate a complete mirror configuration based on user parameters.
+
     This creates subtle variations in:
     - Color scheme (hue shifts, saturation adjustments)
     - Typography (font weights, letter spacing)
     - Layout (margins, padding, element positions)
     - Content (text variations, visibility of elements)
     - Animations (timing, easing functions)
+
+    Args:
+        session_id: The unique session identifier used as a seed for
+            reproducible randomness.
+        timezone: The user's timezone string (e.g., 'America/New_York').
+        screen_width: The user's screen width in pixels.
+        screen_height: The user's screen height in pixels.
+        user_agent: The user's browser user agent string.
+        enable_easter_eggs: Whether to include easter egg configurations.
+            Defaults to True.
+
+    Returns:
+        A dictionary containing all configuration sections: colors, typography,
+        layout, content, animations, easterEggs, and metadata.
     """
     # Use session_id as seed for reproducible randomness
     seed = int(session_id, 16) % (2**32)
@@ -210,9 +242,17 @@ def generate_mirror_config(
 
 
 def get_hour_from_timezone(timezone: str) -> int:
-    """
-    Get the current hour for a given timezone.
-    Simplified implementation - returns a value based on timezone offset.
+    """Get the current hour for a given timezone.
+
+    Simplified implementation that uses a predefined mapping of timezone
+    offsets rather than a full timezone library.
+
+    Args:
+        timezone: A timezone string (e.g., 'America/New_York', 'Europe/London').
+            If not found in the mapping, defaults to UTC.
+
+    Returns:
+        The current hour (0-23) in the specified timezone.
     """
     try:
         # Simple timezone offset mapping
@@ -247,7 +287,20 @@ def generate_color_config(
     is_afternoon: bool,
     is_evening: bool
 ) -> dict[str, Any]:
-    """Generate subtle color variations based on time of day."""
+    """Generate subtle color variations based on time of day.
+
+    Args:
+        rng: A seeded Random instance for reproducible randomness.
+        is_night: True if current time is night (before 6am or after 8pm).
+        is_morning: True if current time is morning (6am-12pm).
+        is_afternoon: True if current time is afternoon (12pm-5pm).
+        is_evening: True if current time is evening (5pm-8pm).
+
+    Returns:
+        A dictionary containing color configuration values including hueShift,
+        saturationAdjust, lightnessAdjust, baseTheme, accentHue,
+        backgroundOpacity, and shadowIntensity.
+    """
     # Base hue shift (-10 to +10 degrees)
     hue_shift = rng.uniform(-10, 10)
     
@@ -286,7 +339,16 @@ def generate_color_config(
 
 
 def generate_typography_config(rng: random.Random, is_mobile: bool) -> dict[str, Any]:
-    """Generate subtle typography variations."""
+    """Generate subtle typography variations.
+
+    Args:
+        rng: A seeded Random instance for reproducible randomness.
+        is_mobile: True if the user is on a mobile device (width < 768px).
+
+    Returns:
+        A dictionary containing typography configuration values including
+        weightAdjust, letterSpacing, lineHeight, sizeScale, and headingStyle.
+    """
     # Font weight variations (slightly lighter or bolder)
     weight_adjust = rng.choice([-100, 0, 100])
     
@@ -317,7 +379,19 @@ def generate_layout_config(
     is_tablet: bool,
     is_large_screen: bool
 ) -> dict[str, Any]:
-    """Generate subtle layout variations."""
+    """Generate subtle layout variations.
+
+    Args:
+        rng: A seeded Random instance for reproducible randomness.
+        is_mobile: True if the user is on a mobile device (width < 768px).
+        is_tablet: True if the user is on a tablet (768px <= width < 1024px).
+        is_large_screen: True if the user has a large screen (width >= 1920px).
+
+    Returns:
+        A dictionary containing layout configuration values including
+        marginScale, paddingScale, borderRadiusBase, maxWidthAdjust,
+        positionOffsets, and gridGap.
+    """
     # Margin variations (slight adjustments)
     margin_scale = round(rng.uniform(0.95, 1.05), 3)
     
@@ -354,7 +428,17 @@ def generate_layout_config(
 
 
 def generate_content_config(rng: random.Random, hour: int) -> dict[str, Any]:
-    """Generate content variations based on user parameters."""
+    """Generate content variations based on user parameters.
+
+    Args:
+        rng: A seeded Random instance for reproducible randomness.
+        hour: The current hour (0-23) in the user's timezone.
+
+    Returns:
+        A dictionary containing content configuration values including
+        greeting, tagline, hiddenMessages, showSecondaryContent,
+        contentVariant, and featureOrder.
+    """
     # Greeting based on time of day
     if 5 <= hour < 12:
         greeting = rng.choice([
@@ -419,7 +503,16 @@ def generate_content_config(rng: random.Random, hour: int) -> dict[str, Any]:
 
 
 def generate_animation_config(rng: random.Random) -> dict[str, Any]:
-    """Generate animation timing and easing variations."""
+    """Generate animation timing and easing variations.
+
+    Args:
+        rng: A seeded Random instance for reproducible randomness.
+
+    Returns:
+        A dictionary containing animation configuration values including
+        transitionDuration, easing, hoverScale, fadeInDelay, staggerDelay,
+        enableParallax, and parallaxIntensity.
+    """
     # Easing functions
     easings = [
         'ease',
@@ -445,7 +538,21 @@ def generate_easter_eggs(
     session_id: str,
     hour: int
 ) -> list[dict[str, Any]]:
-    """Generate easter eggs that appear under specific conditions."""
+    """Generate easter eggs that appear under specific conditions.
+
+    Easter eggs include rare color inversions, midnight specials,
+    lucky sessions, and random whispers.
+
+    Args:
+        rng: A seeded Random instance for reproducible randomness.
+        session_id: The unique session identifier used to trigger
+            session-based easter eggs.
+        hour: The current hour (0-23) in the user's timezone.
+
+    Returns:
+        A list of easter egg dictionaries, each containing type, trigger,
+        and effect-specific properties.
+    """
     easter_eggs = []
     
     # Rare color inversion (1% chance)

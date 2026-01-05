@@ -15,7 +15,14 @@ from backend.server import create_app
 
 @pytest.fixture
 def app():
-    """Create and configure a test application instance."""
+    """Create and configure a test application instance.
+
+    Creates a Flask application configured for testing with easter eggs
+    and session storage enabled.
+
+    Yields:
+        Flask: A configured Flask application instance for testing.
+    """
     app = create_app({
         'TESTING': True,
         'ENABLE_EASTER_EGGS': True,
@@ -28,19 +35,41 @@ def app():
 
 @pytest.fixture
 def client(app):
-    """Create a test client for the application."""
+    """Create a test client for the application.
+
+    Args:
+        app: The Flask application fixture.
+
+    Returns:
+        FlaskClient: A test client for making HTTP requests to the application.
+    """
     return app.test_client()
 
 
 @pytest.fixture
 def runner(app):
-    """Create a test CLI runner for the application."""
+    """Create a test CLI runner for the application.
+
+    Args:
+        app: The Flask application fixture.
+
+    Returns:
+        FlaskCliRunner: A CLI runner for testing Flask CLI commands.
+    """
     return app.test_cli_runner()
 
 
 @pytest.fixture
 def sample_user_params():
-    """Provide sample user parameters for testing."""
+    """Provide sample user parameters for testing.
+
+    Simulates a standard desktop user in the America/New_York timezone
+    with a 1920x1080 screen resolution.
+
+    Returns:
+        dict: A dictionary containing timezone, screenWidth, screenHeight,
+            and userAgent keys for a desktop user.
+    """
     return {
         'timezone': 'America/New_York',
         'screenWidth': 1920,
@@ -51,7 +80,15 @@ def sample_user_params():
 
 @pytest.fixture
 def mobile_user_params():
-    """Provide mobile user parameters for testing."""
+    """Provide mobile user parameters for testing.
+
+    Simulates a mobile iPhone user in the Europe/London timezone
+    with a 375x812 screen resolution typical of iPhone X and similar models.
+
+    Returns:
+        dict: A dictionary containing timezone, screenWidth, screenHeight,
+            and userAgent keys for a mobile user.
+    """
     return {
         'timezone': 'Europe/London',
         'screenWidth': 375,
@@ -62,7 +99,15 @@ def mobile_user_params():
 
 @pytest.fixture
 def night_user_params():
-    """Provide user parameters simulating night time."""
+    """Provide user parameters simulating night time.
+
+    Simulates a desktop user in the UTC timezone with a 1440x900 screen
+    resolution for testing time-based behaviors.
+
+    Returns:
+        dict: A dictionary containing timezone, screenWidth, screenHeight,
+            and userAgent keys for testing night time scenarios.
+    """
     return {
         'timezone': 'UTC',  # We'll test with UTC at various times
         'screenWidth': 1440,
